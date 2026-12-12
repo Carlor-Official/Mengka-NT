@@ -26,17 +26,26 @@ test('send_packet contract requires command and hex payload while preserving rea
   await assert.rejects(api.send_packet(request), error => error.code === 'TIER_CAPABILITY_FORBIDDEN' && error.response.status === 'restricted')
 })
 test('all current actions have object helpers, zero IDs preserved and legacy selectors rejected', async () => {
-  assert.equal(API_ACTIONS.length, 278)
+  assert.equal(API_ACTIONS.length, 276)
   const api = new Session('ws'); api.ready = true
   api.sender = message => { assert.equal(message.params.protocol_id, 0); api.receive({ type: 'action_result', id: message.id, ok: true, data: message.params }) }
   for (const action of API_ACTIONS) assert.equal(typeof api[action], 'function')
   assert.deepEqual(await api.get_bot_info({ self_id: 10001, protocol_id: 0 }), { self_id: 10001, protocol_id: 0 })
+  assert.deepEqual(await api.add_account({ self_id: 10001, protocol_id: 0, password: 'secret' }), { self_id: 10001, protocol_id: 0, password: 'secret' })
+  assert.deepEqual(await api.update_account({ self_id: 10001, protocol_id: 0, new_protocol_id: 0, password: 'secret' }), { self_id: 10001, protocol_id: 0, new_protocol_id: 0, password: 'secret' })
+  assert.deepEqual(await api.get_farm_friends({ self_id: 10001, protocol_id: 0 }), { self_id: 10001, protocol_id: 0 })
   await assert.rejects(api.get_bot_info({ self_id: 10001, client_type: 'android' }), /client_type/)
   for (const selector of ['node_id', 'nodeId', 'node']) await assert.rejects(api.get_bot_info({ self_id: 10001, protocol_id: 0, [selector]: 1 }), /Node selectors/)
+  for (const selector of ['device_profile_id', 'deviceProfileId', 'device_profile', 'deviceProfile']) {
+    await assert.rejects(api.add_account({ self_id: 10001, protocol_id: 0, [selector]: 1 }), /Device profile selectors/)
+    await assert.rejects(api.update_account({ self_id: 10001, protocol_id: 0, new_protocol_id: 0, [selector]: 1 }), /Device profile selectors/)
+  }
   for (const selector of ['proxy', 'proxyEnabled', 'proxy_enabled', 'proxyType', 'proxy_type', 'proxy_url', 'proxyUrl', 'proxyHost', 'proxyPort', 'proxyUsername', 'proxyPassword', 'proxy_host', 'proxy_port', 'proxy_username', 'proxy_password']) await assert.rejects(api.get_bot_info({ self_id: 10001, protocol_id: 0, [selector]: '' }), /Proxy routing/)
-  assert.equal(API_ACTIONS.includes('get_node_list'), false)
-  assert.equal(api.get_node_list, undefined)
-  await assert.rejects(api.call('get_node_list', {}), /Unknown action/)
+  for (const retired of ['get_node_list', 'create_device_profile', 'get_device_profile_list', 'get_plugin_context']) {
+    assert.equal(API_ACTIONS.includes(retired), false, retired)
+    assert.equal(api[retired], undefined, retired)
+    await assert.rejects(api.call(retired, {}), /Unknown action/)
+  }
   await assert.rejects(api.get_bot_info(10001), /object/)
   await assert.rejects(api.get_bot_info({ protocol_id: 9007199254740992 }), /safe integer/)
   await assert.rejects(api.set_account_delegation({}), /managed IPC/)
@@ -126,7 +135,7 @@ test('reverse WebSocket authenticates before ready, supports framework reconnect
   const ready = once(api, 'ready')
   ws.on('message', raw => { const m = JSON.parse(raw); if (m.type === 'plugin_info') ws.send('{"type":"plugin_info_ok"}'); else ws.send(JSON.stringify({ type: 'action_result', id: m.id, ok: true, data: 42 })) })
   ws.send('{"type":"ready","mode":"reverse"}'); await ready
-  assert.equal(await api.get_plugin_context({}), 42)
+  assert.equal(await api.get_account_management_context({}), 42)
   const rejected = new WebSocket(url, { headers: { Authorization: 'Bearer wrong' } }); await once(rejected, 'error')
   assert.equal(api.ready, true)
 })
@@ -137,18 +146,18 @@ test('HTTP uses direct params and authorization; redirects are not followed', as
   const api = createHTTPAPI({ url: `http://127.0.0.1:${server.address().port}/`, token: identity.token })
   await assert.rejects(api.get_bot_list({}), e => e.uncertain)
   assert.equal(count, 1)
-  await assert.rejects(api.get_plugin_context({}), e => e.requiredLevel === 16)
+  await assert.rejects(api.get_account_management_context({}), e => e.requiredLevel === 16)
 })
 test('IPC exact hello, fragmented ready, manifest guard and event identity', async () => {
   const input = new PassThrough(), output = new PassThrough(); let writes = ''
   output.on('data', b => { writes += b.toString() })
-  const ctx = createNativePlugin({ pluginId: 'sdk-test', version: '1.0.0', actions: ['get_plugin_context'], input, output })
+  const ctx = createNativePlugin({ pluginId: 'sdk-test', version: '1.0.0', actions: ['get_account_management_context'], input, output })
   const started = ctx.start()
   const hello = JSON.parse(writes.trim()); assert.equal(hello.framework_api, '3.0.0'); assert.equal(hello.api_version, '1')
   const ready = JSON.stringify({ type: 'ready', transport: 'native-ipc-v1', api_version: '1', framework_api: '3.0.0', plugin_id: 'sdk-test' }) + '\n'
   input.write(ready.slice(0, 9)); input.write(ready.slice(9)); await started
   await assert.rejects(ctx.api.get_bot_list({}), /not declared/)
-  const pending = ctx.api.get_plugin_context({}); const action = JSON.parse(writes.trim().split('\n').at(-1))
+  const pending = ctx.api.get_account_management_context({}); const action = JSON.parse(writes.trim().split('\n').at(-1))
   input.write(JSON.stringify({ type: 'action_result', id: 'wrong-request-id', ok: true, data: 'wrong' }) + '\n')
   assert.equal(ctx.api.pending.has(action.id), true)
   input.write(JSON.stringify({ type: 'action_result', id: action.id, ok: true, data: { scope: 'framework' } }) + '\n')
@@ -191,7 +200,7 @@ test('IPC identity remains bound to trusted connection file after node removal',
     input.destroy(); output.destroy()
   }
   const input = new PassThrough(), output = new PassThrough()
-  const ctx = createNativePlugin({ pluginId: 'sdk-test', version: '1.0.0', actions: ['get_plugin_context'], connectionFile, input, output })
+  const ctx = createNativePlugin({ pluginId: 'sdk-test', version: '1.0.0', actions: ['get_account_management_context'], connectionFile, input, output })
   const started = ctx.start(); input.write(JSON.stringify(valid) + '\n'); await started
   assert.equal(ctx.instanceId, 'trusted-instance'); assert.equal('nodeId' in ctx, false)
   await assert.rejects(ctx.api.get_bot_list({}), /not declared/)

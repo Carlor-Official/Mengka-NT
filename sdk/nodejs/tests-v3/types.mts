@@ -34,6 +34,17 @@ const receive = (event: FrameworkEvent) => {
 api.on('event', receive)
 // @ts-expect-error service node APIs are no longer part of the framework
 void api.get_node_list({})
+// @ts-expect-error manual device profile creation is no longer part of the framework
+void api.create_device_profile({})
+// @ts-expect-error manual device profile listing is no longer part of the framework
+void api.get_device_profile_list({})
+void api.add_account({ self_id: 10001, protocol_id: 0, password: 'secret' })
+void api.update_account({ self_id: 10001, protocol_id: 0, new_protocol_id: 0, password: 'secret' })
+void api.get_farm_friends({ self_id: 10001, protocol_id: 0 })
+// @ts-expect-error accounts no longer accept manual device_profile_id on creation
+void api.add_account({ self_id: 10001, protocol_id: 0, device_profile_id: 1 })
+// @ts-expect-error accounts no longer accept manual device_profile_id on update
+void api.update_account({ self_id: 10001, protocol_id: 0, new_protocol_id: 0, device_profile_id: 1 })
 // @ts-expect-error accounts are selected without service node parameters
 void api.get_bot_info({ self_id: 10001, protocol_id: 0, node_id: 1 })
 // @ts-expect-error IPC context no longer exposes node IDs

@@ -2,7 +2,7 @@
 function freeze(value) { if (value && typeof value === 'object') { for (const item of Object.values(value)) freeze(item); Object.freeze(value) } return value }
 export const API_CONTRACTS = freeze({
   "add_account": {
-    "description": "在当前框架创建离线账号实例。",
+    "description": "在当前框架创建离线账号实例（自动生成专属设备指纹）。",
     "params": [
       {
         "name": "self_id",
@@ -24,13 +24,6 @@ export const API_CONTRACTS = freeze({
         "typeLabel": "string",
         "required": false,
         "description": "必填条件：按协议。Android 必填；Linux 可留空，留空时登录使用二维码。"
-      },
-      {
-        "name": "device_profile_id",
-        "type": "number",
-        "typeLabel": "number",
-        "required": true,
-        "description": "已存在的设备配置 ID，大于 0。"
       },
       {
         "name": "nt",
@@ -695,11 +688,6 @@ export const API_CONTRACTS = freeze({
     ],
     "applicableProtocols": "Android / Linux QQ；仅适用于当前登录会话实际返回的对应验证步骤。"
   },
-  "create_device_profile": {
-    "description": "随机创建并保存一个完整设备指纹，返回可用于账号绑定的 ID。",
-    "params": [],
-    "applicableProtocols": "框架接口，不受 QQ 登录协议限制。"
-  },
   "create_group": {
     "description": "使用当前在线的安卓协议 Bot 创建普通 QQ 群。底层按 QQ 9.2.70 的创建群链路执行：先创建群聊，再按需邀请成员。",
     "params": [
@@ -1226,7 +1214,7 @@ export const API_CONTRACTS = freeze({
     "applicableProtocols": "Android（手机 / 平板）/ Linux QQ。"
   },
   "get_account_management_context": {
-    "description": "一次读取当前框架内的账号、协议、设备信息。",
+    "description": "一次读取当前框架内的账号与协议信息。",
     "params": [],
     "applicableProtocols": "Android / Linux QQ；账号操作仅作用于当前框架。"
   },
@@ -1375,11 +1363,6 @@ export const API_CONTRACTS = freeze({
     ],
     "applicableProtocols": "Android（手机 / 平板）/ Linux QQ。"
   },
-  "get_device_profile_list": {
-    "description": "获取可选择的设备配置。",
-    "params": [],
-    "applicableProtocols": "框架接口，不受 QQ 登录协议限制。"
-  },
   "get_emoji_likes": {
     "description": "自动翻页获取群消息指定表情的全部回应用户。",
     "params": [
@@ -1461,6 +1444,27 @@ export const API_CONTRACTS = freeze({
       }
     ],
     "applicableProtocols": "Android（手机 / 平板）/ Linux QQ；需要有效的群网页登录凭据。"
+  },
+  "get_farm_friends": {
+    "description": "读取所选在线账号的 QQ 经典农场好友列表。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "当前框架内的账号 QQ 号"
+      },
+      {
+        "name": "protocol_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID"
+      }
+    ],
+    "applicableProtocols": "Android（手机 / 平板）及 Linux QQ。",
+    "usageConditions": "账号须在线并通过当前框架的授权检查。框架会为所选账号获取农场登录码，插件可直接调用本接口。上游连接失败或超时时，调用返回错误。"
   },
   "get_filtered_friend_notifications": {
     "description": "获取过滤好友通知。",
@@ -2593,11 +2597,6 @@ export const API_CONTRACTS = freeze({
       }
     ],
     "applicableProtocols": "Android / Linux QQ；使用当前账号生成音乐卡片。"
-  },
-  "get_plugin_context": {
-    "description": "获取当前服务范围、可用 action 与消息段能力。",
-    "params": [],
-    "applicableProtocols": "框架接口，不受 QQ 登录协议限制。"
   },
   "get_protocol_list": {
     "description": "获取当前版本的协议目录。",
@@ -9986,7 +9985,7 @@ export const API_CONTRACTS = freeze({
     "applicableProtocols": "Android（手机 / 平板）；依赖当前账号的 Android 设备材料，Linux QQ 支持情况待核验。"
   },
   "update_account": {
-    "description": "更新离线账号的密码、协议和设备配置。",
+    "description": "更新离线账号的密码与协议配置（同协议保持当前设备，切换协议自动生成新设备指纹）。",
     "params": [
       {
         "name": "self_id",
@@ -10015,13 +10014,6 @@ export const API_CONTRACTS = freeze({
         "typeLabel": "string",
         "required": false,
         "description": "必填条件：按协议。Android 必填；Linux 可留空，留空时登录使用二维码。"
-      },
-      {
-        "name": "device_profile_id",
-        "type": "number",
-        "typeLabel": "number",
-        "required": true,
-        "description": "已存在的设备配置 ID，大于 0。"
       },
       {
         "name": "nt",

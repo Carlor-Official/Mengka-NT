@@ -27,6 +27,7 @@ export function validate(action, params, transport) {
   if (contract.allowedOperations && !contract.allowedOperations.includes(value.operation)) throw removed()
   if (Object.hasOwn(value, 'client_type')) throw new TypeError('client_type is no longer supported; use protocol_id')
   if (['node_id', 'nodeId', 'node'].some(key => Object.hasOwn(value, key))) throw new TypeError('Node selectors are no longer supported')
+  if ((action === 'add_account' || action === 'update_account') && ['device_profile_id', 'deviceProfileId', 'device_profile', 'deviceProfile'].some(key => Object.hasOwn(value, key))) throw new TypeError('Device profile selectors are no longer supported; device profiles are managed automatically')
   if (['proxy', 'proxyEnabled', 'proxy_enabled', 'proxyType', 'proxy_type', 'proxy_url', 'proxyUrl', 'proxyHost', 'proxyPort', 'proxyUsername', 'proxyPassword', 'proxy_host', 'proxy_port', 'proxy_username', 'proxy_password'].some(key => Object.hasOwn(value, key))) throw new TypeError('Proxy routing is no longer supported')
   if (API_CONTRACTS[action].transport === 'ipc' && transport !== 'ipc') throw new TypeError(`${action} is only available to managed IPC plugins`)
   for (const key of ['self_id', 'protocol_id']) if (Object.hasOwn(value, key) && (!Number.isSafeInteger(value[key]) || value[key] < 0)) throw new TypeError(`${key} must be a non-negative safe integer`)
