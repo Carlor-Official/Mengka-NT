@@ -46,5 +46,9 @@ test('SDK generated contract and retirement metadata are consistent in the stand
   assert.match(readme, /自框架 3\.0\.7 起.*不额外限制 QQ 等级/)
   assert.match(readme, /Windows.*amd64 PE.*不需要 Docker/)
   assert.match(readme, /Linux.*Docker.*linux\/amd64.*linux\/arm64/)
+  assert.match(readme, /设备指纹由框架自动生成和维护/)
+  assert.equal(API_CONTRACTS.add_account.params.some(param => param.name === 'device_profile_id'), false)
+  assert.equal(API_CONTRACTS.update_account.params.some(param => param.name === 'device_profile_id'), false)
+  assert.equal(API_CONTRACTS.set_account_delegation.params.find(param => param.name === 'device_profile_id')?.required, true)
 })
 

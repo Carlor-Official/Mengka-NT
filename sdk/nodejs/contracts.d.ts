@@ -7,8 +7,6 @@ export interface ActionParams {
     "protocol_id": number;
     /** 必填条件：按协议。Android 必填；Linux 可留空，留空时登录使用二维码。 */
     "password"?: string;
-    /** 已存在的设备配置 ID，大于 0。 */
-    "device_profile_id": number;
     /** 1=NT，0=WTLogin；新增默认1，更新省略保留。WTLogin仅支持Android。 */
     "nt"?: number;
   };
@@ -147,8 +145,6 @@ export interface ActionParams {
     "mobile": string;
     /** 手机号区号，例如 86；无隐式默认值。 */
     "area_code": string;
-  };
-  create_device_profile: {
   };
   create_group: {
     /** 当前框架内的账号 QQ 号 */
@@ -350,8 +346,6 @@ export interface ActionParams {
     /** 联系人电话号码 */
     "phone_number"?: string;
   };
-  get_device_profile_list: {
-  };
   get_emoji_likes: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -375,6 +369,12 @@ export interface ActionParams {
     "protocol_id": number;
     /** 目标群号 */
     "group_id": number;
+  };
+  get_farm_friends: {
+    /** 当前框架内的账号 QQ 号 */
+    "self_id": number;
+    /** 账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID */
+    "protocol_id": number;
   };
   get_filtered_friend_notifications: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
@@ -708,8 +708,6 @@ export interface ActionParams {
     /** 图片来源或图片元信息 */
     "image": string;
   };
-  get_plugin_context: {
-  };
   get_protocol_list: {
   };
   get_ps_key: {
@@ -900,7 +898,6 @@ export interface ActionParams {
     /** 来源群；0 或省略时从好友解析目标，非零时从该群成员解析 */
     "source_group_id"?: number;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   join_group: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1139,7 +1136,6 @@ export interface ActionParams {
     /** 图片来源数组，最多 9 项 */
     "images"?: unknown[];
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_accept_invite: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1150,7 +1146,6 @@ export interface ActionParams {
     /** 搭子类型，默认 1，必须为正整数。 */
     "qmate_type"?: number;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_claim_task_reward: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1163,7 +1158,6 @@ export interface ActionParams {
     /** 任务列表返回的任务 ID。 */
     "task_id": number;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_confirm_invite: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1174,7 +1168,6 @@ export interface ActionParams {
     /** 搭子类型，默认 1，必须为正整数。 */
     "qmate_type"?: number;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_dissolve: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1185,7 +1178,6 @@ export interface ActionParams {
     /** 搭子类型，默认 1，必须为正整数。 */
     "qmate_type"?: number;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_get_adoption_info: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1196,7 +1188,6 @@ export interface ActionParams {
     /** 搭子类型，默认 1，必须为正整数。 */
     "qmate_type"?: number;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_get_info: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1211,7 +1202,6 @@ export interface ActionParams {
     /** 上次获取道具数据的时间值，首次可省略。 */
     "item_last_fetch_time"?: number;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_get_inventory: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1228,7 +1218,6 @@ export interface ActionParams {
     /** 上次响应的分页游标，原样传入；首次可省略。 */
     "cookie"?: string;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_get_invite_ark: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1239,7 +1228,6 @@ export interface ActionParams {
     /** 搭子类型，默认 1，必须为正整数。 */
     "qmate_type"?: number;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_get_tasks: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1250,7 +1238,6 @@ export interface ActionParams {
     /** 搭子类型，默认 1，必须为正整数。 */
     "qmate_type"?: number;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_hatch: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1261,7 +1248,6 @@ export interface ActionParams {
     /** 搭子类型，默认 1，必须为正整数。 */
     "qmate_type"?: number;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_report_incubation_combo: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1276,7 +1262,6 @@ export interface ActionParams {
     /** 本次操作序列；省略时由框架生成。 */
     "client_seq"?: string;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_report_task_action: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1291,7 +1276,6 @@ export interface ActionParams {
     /** 任务列表返回的操作标识。 */
     "action_id"?: string;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qmate_use_item: {
     /** 当前框架内的 QQ 号，5–10 位整数。 */
     "self_id": number;
@@ -1312,7 +1296,6 @@ export interface ActionParams {
     /** 确认替换其他皮肤，默认 false。 */
     "other_skin_confirm"?: boolean;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_adopt_pet: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1323,7 +1306,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_buy_food: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1334,7 +1316,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_check_user_in_gray: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1345,7 +1326,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_claim_daily_food: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1356,7 +1336,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_delete_interaction_record: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1367,7 +1346,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_do_after_story_info: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1378,7 +1356,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_do_care: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1389,7 +1366,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_encourage_pet: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1400,7 +1376,6 @@ export interface ActionParams {
     /** 必填对象，包含非空字符串 pet_id 和 story_id；story_id 为真实活动实例 ID。 */
     "request": Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_encourage_story: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1411,7 +1386,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_equip_career: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1422,7 +1396,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_equip_medal: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1433,7 +1406,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_feeding: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1444,7 +1416,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_activity_options: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1455,7 +1426,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_activity_overview: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1466,7 +1436,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_bath_catalog: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1477,7 +1446,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_bath_inventory: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1488,7 +1456,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_c2c_pet_info: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1499,7 +1466,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_candidate_pets: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1510,7 +1476,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_care_config: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1521,7 +1486,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_care_supply_info: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1532,7 +1496,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_career_tree: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1543,7 +1506,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_clothing: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1554,7 +1516,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_clothing_red_dot: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1565,7 +1526,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_coin_bag_detail: {
     /** 在线 QQ 号。 */
     "self_id": number;
@@ -1576,7 +1536,6 @@ export interface ActionParams {
     /** 默认 oidb，仅支持 oidb。 */
     "transport"?: string;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_display_value: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1587,7 +1546,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_event_rule: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1598,7 +1556,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_feed_red_dot: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1609,7 +1566,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_feed_times_info: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1620,7 +1576,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_food_shop: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1631,7 +1586,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_home_resource: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1642,7 +1596,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_incr_resource: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1653,7 +1606,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_interaction_history: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1664,7 +1616,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_interaction_messages: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1675,7 +1626,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_medal_detail: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1686,7 +1636,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_medal_gallery: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1697,7 +1646,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_my_suits: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1708,7 +1656,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_numeric_metrics: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1719,7 +1666,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_other_pet_status_info: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1730,7 +1676,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_other_user_pet: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1741,7 +1686,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_page_rules: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1752,7 +1696,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_pet_story_status: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1763,7 +1706,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_pk_power: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1774,7 +1716,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_profile: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1785,7 +1726,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_reaction: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1796,7 +1736,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_relation_list: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1807,7 +1746,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_resource: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1818,7 +1756,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_resource_detail: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1829,7 +1766,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_sequence: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1840,7 +1776,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_story_info: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1851,7 +1786,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_story_process: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1862,7 +1796,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_upgrade_config: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1873,7 +1806,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_get_user_pet: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1884,7 +1816,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_heart_beat: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1895,7 +1826,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_like: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1916,7 +1846,6 @@ export interface ActionParams {
     /** 各操作的参数；最多 16 KiB，不能传 self_id、protocol_id、client_type 或未声明字段。 */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_place_order: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1927,7 +1856,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_poke_friend_pet: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1938,7 +1866,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_push_feed_msg: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1949,7 +1876,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_query_like_count: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1960,7 +1886,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_remove_one_suit: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1971,7 +1896,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_report_action: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1982,7 +1906,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_report_clothing_red_dot: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -1993,7 +1916,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_report_event: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2004,7 +1926,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_report_feed_red_dot: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2015,7 +1936,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_report_guide: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2026,7 +1946,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_save_avatar: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2037,7 +1956,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_save_one_suit: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2048,7 +1966,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_set_c2c_pet_info: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2059,7 +1976,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_set_c2c_pet_switch: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2070,7 +1986,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_set_care_config: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2081,7 +1996,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_set_device_info: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2092,7 +2006,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_snatch_coin_bag: {
     /** 在线 QQ 号。 */
     "self_id": number;
@@ -2103,7 +2016,6 @@ export interface ActionParams {
     /** 默认 oidb，仅支持 oidb。 */
     "transport"?: string;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_start_story: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2114,7 +2026,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_unequip_medal: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2125,7 +2036,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_update_profile: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2136,7 +2046,6 @@ export interface ActionParams {
     /** 下表业务字段；省略时为 {} */
     "request"?: Record<string, unknown>;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   qqpet_use_bath_item: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2341,7 +2250,6 @@ export interface ActionParams {
     /** 当前账号消息缓存中的引用编号，与 message 二选一 */
     "source_message_id"?: number;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   send_friend_request: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2354,7 +2262,6 @@ export interface ActionParams {
     /** 备注；允许清除时传空字符串 */
     "remark"?: string;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   send_group_join_request: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2403,7 +2310,6 @@ export interface ActionParams {
     /** 默认 false；true 创建订单但不付款 */
     "dry_run"?: boolean;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   send_group_temp_msg: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2747,8 +2653,6 @@ export interface ActionParams {
     "new_protocol_id": number;
     /** 必填条件：按协议。Android 必填；Linux 可留空，留空时登录使用二维码。 */
     "password"?: string;
-    /** 已存在的设备配置 ID，大于 0。 */
-    "device_profile_id": number;
     /** 1=NT，0=WTLogin；新增默认1，更新省略保留。WTLogin仅支持Android。 */
     "nt"?: number;
   };
@@ -2802,7 +2706,6 @@ export interface ActionParams {
     /** 完整音频的 Base64，与 file_path 不能同时提供。支持纯 Base64、base64:// 前缀和 Base64 data URL。 */
     "base64"?: string;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   upload_group_file: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;
@@ -2877,7 +2780,6 @@ export interface ActionParams {
     /** 文件来源；受媒体目录权限约束，可使用 transfer:// 引用 */
     "file": string;
   };
-  /** @deprecated 该 API 已移除，调用将拒绝并返回 API_REMOVED。 */
   upload_private_file: {
     /** 当前框架内的账号 QQ 号 */
     "self_id": number;

@@ -29,7 +29,7 @@ console.error(accounts)
 api.close()
 ```
 
-所有 API 使用对象参数：`api.action_name(params, options)` 或 `api.call(action, params, options)`。账号接口按 `self_id` 和 `protocol_id` 定位；协议 ID 0 有效，须读取框架实际返回的 ID。旧位置参数、`client_type`、`forProtocol` 不再支持。
+所有 API 使用对象参数：`api.action_name(params, options)` 或 `api.call(action, params, options)`。账号接口按 `self_id` 和 `protocol_id` 定位；协议 ID 0 有效，须读取框架实际返回的 ID。设备指纹由框架自动生成和维护，`add_account` 与 `update_account` 不再传入 `device_profile_id`，也不再提供 `create_device_profile`、`get_device_profile_list`。旧位置参数、`client_type`、`forProtocol` 不再支持。
 
 SDK 保留普通 API 和仅托管 IPC 可用的账号委托 API 方法及参数类型，已移除的方法会在发送请求前返回 `API_REMOVED`。接口参数类型见 `contracts.d.ts`；返回值保持框架原样，具体字段请查 [API 文档](https://mengka.net/nt/api/)。账号范围、权益、等级及文件权限由框架检查，SDK 不绕过检查。
 
@@ -51,7 +51,7 @@ const api = createReverseAPI({
   permissions: { group_message: true },
 })
 api.on('ready', async () => {
-  try { console.error(await api.get_plugin_context({})) } catch (error) { console.error(error.message) }
+  try { console.error(await api.get_bot_list({})) } catch (error) { console.error(error.message) }
 })
 api.on('event', event => console.error(event.post_type))
 await api.listen()
@@ -73,11 +73,11 @@ HTTP 请求使用 `POST /api/{action}` 和 JSON 参数对象，令牌放在 Auth
 
 ```js
 import { createNativePlugin } from './index.js'
-const plugin = createNativePlugin({ pluginId: 'example.plugin', version: '1.0.0', actions: ['get_plugin_context'] })
+const plugin = createNativePlugin({ pluginId: 'example.plugin', version: '1.0.0', actions: ['get_bot_list'] })
 plugin.on('event', event => plugin.logger.info(event.post_type))
 await plugin.start()
-const context = await plugin.api.get_plugin_context({})
-plugin.logger.info('可用接口', context.available_actions)
+const accounts = await plugin.api.get_bot_list({})
+plugin.logger.info('账号列表', accounts)
 // 数据保存在 plugin.dataPath；程序结束时调用 plugin.close()。
 ```
 
