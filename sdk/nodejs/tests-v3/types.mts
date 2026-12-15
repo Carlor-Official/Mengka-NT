@@ -29,8 +29,12 @@ const ipc = createNativePlugin({ pluginId: 'example.test', version: '1.0.0', act
 void ipc.api.get_account_delegation({ receipt: 'test' })
 const receive = (event: FrameworkEvent) => {
   if (event.post_type === 'group_temp_message') { const group: number | undefined = event.group_id; const uid: string = event.msg.uid; void group; void uid }
+  if (event.post_type === 'official_interaction') { const id: string | undefined = event.interaction_id; void id }
   if (event.post_type === 'system_event') { const time: number = event.time; void time }
+  if (event.post_type === 'group_message') { void api.reply(event, 'ok') }
 }
+void api.ob_get_group_announces({ self_id: 102000001, scope: 'group', target: 'GRP_1' })
+void api.ob_send_message({ self_id: 102000001, scope: 'group', target: 'GRP_1', payload: { content: 'hi', msg_type: 0 } })
 api.on('event', receive)
 // @ts-expect-error service node APIs are no longer part of the framework
 void api.get_node_list({})

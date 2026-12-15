@@ -26,7 +26,7 @@ test('send_packet contract requires command and hex payload while preserving rea
   await assert.rejects(api.send_packet(request), error => error.code === 'TIER_CAPABILITY_FORBIDDEN' && error.response.status === 'restricted')
 })
 test('all current actions have object helpers, zero IDs preserved and legacy selectors rejected', async () => {
-  assert.equal(API_ACTIONS.length, 276)
+  assert.equal(API_ACTIONS.length, 371)
   const api = new Session('ws'); api.ready = true
   api.sender = message => { assert.equal(message.params.protocol_id, 0); api.receive({ type: 'action_result', id: message.id, ok: true, data: message.params }) }
   for (const action of API_ACTIONS) assert.equal(typeof api[action], 'function')

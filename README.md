@@ -1,25 +1,24 @@
 <div align="center">
-  <img src="mengka-nt-logo.png" width="256" alt="萌卡NT" />
+  <img src="mengka-nt-logo.png" width="256" alt="Mengka" />
 
   <p>
-    <a href="https://github.com/Carlor-Official/Mengka-NT/releases/latest"><img src="https://img.shields.io/badge/下载-GitHub%20Releases-7C5CFC?style=flat-square" alt="GitHub Releases" /></a>
+    <a href="https://github.com/Carlor-Official/Mengka/releases/latest"><img src="https://img.shields.io/badge/下载-GitHub%20Releases-7C5CFC?style=flat-square" alt="GitHub Releases" /></a>
     <img src="https://img.shields.io/badge/平台-Windows%20%7C%20Linux-2684FF?style=flat-square" alt="Windows 与 Linux" />
     <img src="https://img.shields.io/badge/架构-AMD64%20%7C%20ARM64-7C5CFC?style=flat-square" alt="AMD64 与 ARM64" />
     <img src="https://img.shields.io/badge/管理-WebUI-F59E0B?style=flat-square" alt="WebUI 管理" />
     <img src="https://img.shields.io/badge/插件-IPC%20%7C%20HTTP%20%7C%20WebSocket-00ADD8?style=flat-square" alt="插件接入" />
   </p>
 
-  <p><strong>萌卡NT</strong></p>
-  <p>Mengka NT</p>
-  <p>面向 QQ NT 协议的跨平台机器人框架</p>
-  <p>多账号管理 · 可视化 WebUI · 插件扩展 · Windows / Linux</p>
+  <p><strong>Mengka</strong></p>
+  <p>统一管理官方机器人、Android 与 Linux 的跨平台 QQ 机器人框架</p>
+  <p>多账号管理 · 消息与运营 · 插件扩展 · Windows / Linux</p>
 
   <p>
-    <a href="https://github.com/Carlor-Official/Mengka-NT/releases/latest">下载最新版</a>
+    <a href="https://github.com/Carlor-Official/Mengka/releases/latest">下载最新版</a>
     · <a href="https://mengka.net/nt/">项目官网</a>
     · <a href="https://mengka.net/nt/guide/getting-started.html">部署指南</a>
     · <a href="https://mengka.net/nt/api/">API 文档</a>
-    · <a href="https://github.com/Carlor-Official/Mengka-NT/issues">问题反馈</a>
+    · <a href="https://github.com/Carlor-Official/Mengka/issues">问题反馈</a>
   </p>
 </div>
 
@@ -27,9 +26,9 @@
 
 ## 项目简介
 
-萌卡NT（Mengka NT）是一套面向 QQ NT 协议的机器人框架，将账号、协议配置、插件服务和运行状态集中到浏览器中管理。
+Mengka 是一套跨平台 QQ 机器人框架，整合 QQ 官方机器人 API v2 与 QQ NT 协议，将账号、消息与运营控制台、插件服务和运行状态集中到浏览器中管理。
 
-框架支持 Windows 与 Linux，可管理多个 QQ 账号，并分别选择 Android 手机、平板或 Linux 协议。每个账号实例自动生成并维护独立的设备信息与登录状态。
+框架支持 Windows 与 Linux，可统一管理 QQ 官方机器人与 QQ NT 协议账号（按 官方机器人、Android、Linux 平台顺序接入）。QQ NT 账号自动生成并维护独立的设备信息与登录状态；官方机器人支持 AppID / AppSecret 与频道、群聊、私聊完整能力。
 
 首次使用通过注册卡完成初始化；已有部署可通过迁移保留 UID 和授权权益。完成后使用本地管理员账号登录，初始化入口自动锁定。
 
@@ -39,12 +38,13 @@
 
 | 模块 | 能力 |
 | --- | --- |
-| 账号管理 | 添加、编辑、登录与下线，查看在线状态、会话和账号日志 |
-| 协议与设备 | 按账号选择协议，框架自动生成与维护账号设备信息 |
+| 账号管理 | 统一管理官方机器人、Android 与 Linux 账号，查看在线状态、会话和账号日志 |
+| 协议与设备 | 官方机器人原生对接 QQ API v2，NT 协议自动生成与维护账号设备信息 |
+| 官方机器人能力 | 群聊 / 频道 / 私聊消息、富媒体与模板消息、表情表态、频道权限、日程、公告与防刷管理 |
 | 消息能力 | 群聊与私聊消息、图片、语音、视频、合并转发、引用与撤回 |
 | 好友与群管理 | 查询联系人、处理申请与邀请，管理群成员、公告、文件和相册 |
 | 等级任务 | 查看任务与加速进度，手动执行或设置自动计划 |
-| 插件扩展 | 导入本地 IPC 插件，或通过 HTTP、正向及反向 WebSocket 接入外部服务 |
+| 插件扩展 | 导入本地 IPC 插件，或通过 HTTP、正向及反向 WebSocket 接入外部服务（统一协议 v3.1） |
 | 可视化管理 | 浏览器管理后台、移动端适配、主题设置与在线 API 调试 |
 
 具体接口的协议支持范围与调用条件见 [API 文档](https://mengka.net/nt/api/)。
@@ -61,7 +61,7 @@
 
 ### 1. 下载与解压
 
-从 [GitHub Releases](https://github.com/Carlor-Official/Mengka-NT/releases/latest) 下载对应系统的安装包和 `SHA256SUMS.txt`，核对校验值后完整解压到独立目录。
+从 [GitHub Releases](https://github.com/Carlor-Official/Mengka/releases/latest) 下载对应系统的安装包和 `SHA256SUMS.txt`，核对校验值后完整解压到独立目录。
 
 ### 2. 启动框架
 
@@ -99,9 +99,11 @@ chmod +x ./mengka
 
 已有部署需要换机时，可在原部署发起迁移并在新部署中完成确认；无法访问原部署时，联系管理员核验后恢复。迁移完成后旧部署失效，账号数据和插件数据需另行备份、搬迁。
 
-### 4. 添加 QQ
+### 4. 添加账号
 
-在账号列表选择“添加账号”，填写 QQ 信息并选择平台与协议（框架将自动生成设备信息）。发起登录后，根据提示完成滑块、短信、扫码或其他验证。
+在账号列表选择“添加账号”，按需选择 **官方机器人**、**Android** 或 **Linux** 平台：
+- **官方机器人**：填写 AppID、AppSecret 与接入模式（Webhook / WebSocket）即可快速启动，并支持在控制台查看频道、日程、成员、公告与审计日志。
+- **Android / Linux**：填写 QQ 信息并选择协议（框架将自动生成设备信息），发起登录后按提示完成滑块、短信、扫码或其他验证。
 
 ## WebUI
 
@@ -119,13 +121,19 @@ chmod +x ./mengka
 
 接入说明：[插件开发入门](https://mengka.net/nt/reference/plugin-development.html) · [通信协议](https://mengka.net/nt/reference/protocol.html) · [插件导入](https://mengka.net/nt/reference/managed-plugins.html)
 
-### Node.js SDK
+### Node.js SDK（统一协议 v3.1）
 
-SDK 支持 HTTP、正向与反向 WebSocket、托管 IPC，使用对象参数调用 API，并保留框架原生事件字段。
+SDK 支持 HTTP、正向与反向 WebSocket、托管 IPC，统一覆盖 QQ NT 与官方机器人（`ob_*`）全部接口，使用对象参数调用 API，并保留框架原生事件字段。
 
-下载 [最新 SDK ZIP](https://github.com/Carlor-Official/Mengka-NT/raw/refs/heads/main/sdk/releases/mengka-nt-node-sdk.zip) 与 [SHA256 校验文件](https://github.com/Carlor-Official/Mengka-NT/raw/refs/heads/main/sdk/releases/mengka-nt-node-sdk.zip.sha256)，或查看 [SDK 源码](https://github.com/Carlor-Official/Mengka-NT/tree/main/sdk/nodejs)。安装、使用示例与接口迁移说明见 [Node.js SDK 文档](https://mengka.net/nt/development/nodejs-sdk.html)。
+下载 [最新 Node.js SDK ZIP](https://github.com/Carlor-Official/Mengka/raw/refs/heads/main/sdk/releases/mengka-nt-node-sdk.zip) 与 [SHA256 校验文件](https://github.com/Carlor-Official/Mengka/raw/refs/heads/main/sdk/releases/mengka-nt-node-sdk.zip.sha256)，或查看 [Node.js SDK 源码](https://github.com/Carlor-Official/Mengka/tree/main/sdk/nodejs)。安装、使用示例与接口迁移说明见 [Node.js SDK 文档](https://mengka.net/nt/development/nodejs-sdk.html)。
 
 需要 Node.js 22 或更高版本。本地 IPC 插件还需打包为对应操作系统的可执行安装包；SDK 源码压缩包不能直接导入框架。
+
+### Python SDK（统一协议 v3.1）
+
+官方提供配套 Python SDK（`mengka_sdk`），支持 HTTP、正向 WebSocket 与托管 IPC，与 Node.js SDK 共享同一套 v3.1 统一契约（覆盖 QQ NT 与官方机器人全部接口）。
+
+下载 [最新 Python SDK ZIP](https://github.com/Carlor-Official/Mengka/raw/refs/heads/main/sdk/releases/mengka-nt-python-sdk.zip) 与 [SHA256 校验文件](https://github.com/Carlor-Official/Mengka/raw/refs/heads/main/sdk/releases/mengka-nt-python-sdk.zip.sha256)，或查看 [Python SDK 源码](https://github.com/Carlor-Official/Mengka/tree/main/sdk/python)。需要 Python 3.10 或更高版本。
 
 ## 数据与更新
 
@@ -159,7 +167,7 @@ SDK 支持 HTTP、正向与反向 WebSocket、托管 IPC，使用对象参数调
 
 ## 下载与反馈
 
-- 安装包：[GitHub Releases](https://github.com/Carlor-Official/Mengka-NT/releases/latest)
-- Node.js SDK：[下载入口](https://github.com/Carlor-Official/Mengka-NT/releases/latest) · [接入文档](https://mengka.net/nt/development/nodejs-sdk.html)
+- 安装包：[GitHub Releases](https://github.com/Carlor-Official/Mengka/releases/latest)
+- Node.js SDK：[下载入口](https://github.com/Carlor-Official/Mengka/releases/latest) · [接入文档](https://mengka.net/nt/development/nodejs-sdk.html)
 - 使用与开发：[官网文档](https://mengka.net/nt/guide/) · [API 参考](https://mengka.net/nt/api/)
-- Bug 与建议：[提交 Issue](https://github.com/Carlor-Official/Mengka-NT/issues)
+- Bug 与建议：[提交 Issue](https://github.com/Carlor-Official/Mengka/issues)

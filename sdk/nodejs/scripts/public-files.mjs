@@ -6,5 +6,5 @@ export const publicFiles = Object.freeze([
   'contracts.js', 'contracts.d.ts', 'events.d.ts', 'contract-source.json',
   'examples-v3/forward.mjs', 'examples-v3/http.mjs', 'examples-v3/native.mjs',
   'public-api-policy.json', 'scripts/public-files.mjs',
-  'tests-v3/distribution.test.mjs', 'tests-v3/transport.test.mjs', 'tests-v3/removed-actions.test.mjs', 'tests-v3/types.mts',
+  'tests-v3/distribution.test.mjs', 'tests-v3/transport.test.mjs', 'tests-v3/removed-actions.test.mjs', 'tests-v3/official-bot.test.mjs', 'tests-v3/types.mts',
 ])

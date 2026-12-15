@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mengka-sdk"
+version = "3.1.0"
+description = "Mengka 统一 Python 插件 SDK（支持官方机器人、安卓、Linux 全三平台及正向WS/反向WS/HTTP/托管IPC）"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ws = ["websockets>=12.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mengka_sdk*"]
+
+[tool.setuptools.package-data]
+mengka_sdk = ["contracts.json"]

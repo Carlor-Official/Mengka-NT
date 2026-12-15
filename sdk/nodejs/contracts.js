@@ -10886,5 +10886,2654 @@ export const API_CONTRACTS = freeze({
     ],
     "applicableProtocols": "Android / Linux QQ；仅限已授权的托管 IPC 插件，HTTP / WebSocket 不可调用。",
     "transport": "ipc"
+  },
+  "ob_send_message": {
+    "description": "通过 QQ 官方机器人 API v2 发送群聊、单聊、子频道或频道私信消息（支持文本、Markdown、Ark、Embed、富媒体、图文卡片）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "protocol_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": false,
+        "description": "可选，9=WebSocket，10=Webhook。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "消息场景：group / c2c / channel / direct。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "目标 group_openid / user_openid / channel_id / guild_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": true,
+        "description": "官方消息体 JSON（如 content、msg_type、msg_id、msg_seq、markdown、keyboard、media、card 等）。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_send_stream_message": {
+    "description": "向单聊用户流式分段推送消息（POST /v2/users/{user_openid}/stream_messages）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "固定为 c2c。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "目标 user_openid。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": true,
+        "description": "官方流式分片参数（content_raw、index、input_state、msg_id、msg_seq、stream_msg_id 等）。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_message": {
+    "description": "撤回官方机器人发出的群聊、单聊、子频道或频道私信消息。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "group / c2c / channel / direct。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "目标 OpenID 或频道 ID。"
+      },
+      {
+        "name": "message_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "要撤回的消息 ID。"
+      },
+      {
+        "name": "hidetip",
+        "type": "boolean",
+        "typeLabel": "boolean",
+        "required": false,
+        "description": "仅频道/私信生效：是否隐藏撤回小灰条。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_upload_media": {
+    "description": "向单聊或群聊上传图片/视频/语音/文件并获取 file_info（POST /v2/{groups|users}/{target}/files）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "group 或 c2c。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "目标 group_openid 或 user_openid。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": true,
+        "description": "含 file_type(1图2视频3语音4文件)、url 或 file_data、srv_send_msg。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_ack_interaction": {
+    "description": "回执按钮互动事件 INTERACTION_CREATE（PUT /interactions/{interaction_id}）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID。"
+      },
+      {
+        "name": "interaction_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "互动事件 ID。"
+      },
+      {
+        "name": "code",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "回调状态码（0 成功，1 失败，2 频繁，3 重复，4 无权限，5 仅管理员）。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_me": {
+    "description": "获取当前官方机器人基本信息（GET /users/@me）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_channels": {
+    "description": "获取指定频道服务器下的子频道列表（GET /guilds/{guild_id}/channels）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "频道服务器 guild_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_add_guild_member_role": {
+    "description": "调用 QQ 官方 API v2：PUT /guilds/{guild_id}/members/{user_id}/roles/{role_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 user_id。"
+      },
+      {
+        "name": "role_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 role_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_add_message_reaction": {
+    "description": "调用 QQ 官方 API v2：PUT /channels/{channel_id}/messages/{message_id}/reactions/{emoji_type}/{emoji_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "message_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 message_id。"
+      },
+      {
+        "name": "emoji_type",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 emoji_type。"
+      },
+      {
+        "name": "emoji_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 emoji_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_add_pin": {
+    "description": "调用 QQ 官方 API v2：PUT /channels/{channel_id}/pins/{message_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "message_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 message_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_approve_group_join_request": {
+    "description": "同意或拒绝指定成员入群申请（POST /v2/groups/{group_openid}/approval_join_request/{member_openid}）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      },
+      {
+        "name": "member_openid",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 member_openid。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_complete_media_image": {
+    "description": "确认素材图片上传完成并获取 qqbot-media:// 引用（POST /v2/media-images/complete）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_control_audio": {
+    "description": "调用 QQ 官方 API v2：POST /channels/{channel_id}/audio。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_create_api_permission_demand": {
+    "description": "调用 QQ 官方 API v2：POST /guilds/{guild_id}/api_permission/demand。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_create_channel": {
+    "description": "调用 QQ 官方 API v2：POST /guilds/{guild_id}/channels。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_create_channel_announce": {
+    "description": "调用 QQ 官方 API v2：POST /channels/{channel_id}/announces。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_create_direct_message": {
+    "description": "调用 QQ 官方 API v2：POST /users/@me/dms。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_create_guild_announce": {
+    "description": "调用 QQ 官方 API v2：POST /guilds/{guild_id}/announces。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_create_guild_role": {
+    "description": "调用 QQ 官方 API v2：POST /guilds/{guild_id}/roles。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_create_join_approval_strategy": {
+    "description": "创建入群自动审批策略。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_create_panel": {
+    "description": "创建指令面板（POST /v2/panels）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_create_schedule": {
+    "description": "调用 QQ 官方 API v2：POST /channels/{channel_id}/schedules。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_create_thread": {
+    "description": "调用 QQ 官方 API v2：PUT /channels/{channel_id}/threads。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_channel": {
+    "description": "调用 QQ 官方 API v2：DELETE /channels/{channel_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_channel_announce": {
+    "description": "调用 QQ 官方 API v2：DELETE /channels/{channel_id}/announces/{message_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "message_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 message_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_guild_announce": {
+    "description": "调用 QQ 官方 API v2：DELETE /guilds/{guild_id}/announces/{message_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "message_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 message_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_guild_member": {
+    "description": "调用 QQ 官方 API v2：DELETE /guilds/{guild_id}/members/{user_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 user_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_guild_member_role": {
+    "description": "调用 QQ 官方 API v2：DELETE /guilds/{guild_id}/members/{user_id}/roles/{role_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 user_id。"
+      },
+      {
+        "name": "role_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 role_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_guild_role": {
+    "description": "调用 QQ 官方 API v2：DELETE /guilds/{guild_id}/roles/{role_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "role_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 role_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_join_approval_strategy": {
+    "description": "删除指定入群自动审批策略。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "strategy_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 strategy_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_media_image": {
+    "description": "删除指定图片素材（DELETE /v2/media-images/{image_id}/delete）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "image_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 image_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_message_reaction": {
+    "description": "调用 QQ 官方 API v2：DELETE /channels/{channel_id}/messages/{message_id}/reactions/{emoji_type}/{emoji_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "message_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 message_id。"
+      },
+      {
+        "name": "emoji_type",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 emoji_type。"
+      },
+      {
+        "name": "emoji_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 emoji_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_panel": {
+    "description": "删除指定指令面板（DELETE /v2/panels/{panel_id}）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "panel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 panel_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_pin": {
+    "description": "调用 QQ 官方 API v2：DELETE /channels/{channel_id}/pins/{message_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "message_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 message_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_schedule": {
+    "description": "调用 QQ 官方 API v2：DELETE /channels/{channel_id}/schedules/{schedule_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "schedule_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 schedule_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_delete_thread": {
+    "description": "调用 QQ 官方 API v2：DELETE /channels/{channel_id}/threads/{thread_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "thread_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 thread_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_execute_join_approval_strategy": {
+    "description": "立即执行入群自动审批策略。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "strategy_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 strategy_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_finish_media_upload": {
+    "description": "提交群聊或单聊富媒体分片完成请求（POST /v2/{audience}/{target}/upload_part_finish）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "媒体场景：group 或 c2c。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_generate_url_link": {
+    "description": "生成 QQ 官方机器人分享链接（POST /v2/generate_url_link）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_channel": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_channel_message": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}/messages/{message_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "message_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 message_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_channel_online_nums": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}/online_nums。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_channel_permissions": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}/members/{user_id}/permissions。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 user_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_channel_role_permissions": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}/roles/{role_id}/permissions。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "role_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 role_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_channel_voice_members": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}/voice/members。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_gateway": {
+    "description": "调用 QQ 官方 API v2：GET /gateway。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_gateway_bot": {
+    "description": "调用 QQ 官方 API v2：GET /gateway/bot。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_group_announces": {
+    "description": "查询指定群的群公告与入群须知列表，支持游标分页（GET /v2/groups/{group_openid}/announces，2026-12-11 新增）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 cursor。"
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "typeLabel": "number",
+        "required": false,
+        "description": "查询参数 limit。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_group_bot_state": {
+    "description": "获取机器人在群内的角色与 admin_permissions 管理员权限（GET /v2/groups/{group_openid}/bot_state）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_group_info": {
+    "description": "获取群名称、人数、union_group_openid 及群主 owner_openid（GET /v2/groups/{group_openid}/info）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_group_join_requests": {
+    "description": "拉取待审批的入群申请列表（GET /v2/groups/{group_openid}/join_request_list）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 cursor。"
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "typeLabel": "number",
+        "required": false,
+        "description": "查询参数 limit。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_group_member": {
+    "description": "查询单个群成员信息（GET /v2/groups/{group_openid}/members/{member_openid}）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      },
+      {
+        "name": "member_openid",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 member_openid。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_group_member_blacklist": {
+    "description": "游标分页查询群黑名单（GET /v2/groups/{group_openid}/member_blacklist）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 cursor。"
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "typeLabel": "number",
+        "required": false,
+        "description": "查询参数 limit。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_group_members": {
+    "description": "游标分页拉取群成员列表（GET /v2/groups/{group_openid}/members）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 cursor。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_group_mute": {
+    "description": "查询群内禁言配置（GET /v2/groups/{group_openid}/restrict_chat_setting）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_guild": {
+    "description": "调用 QQ 官方 API v2：GET /guilds/{guild_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_guild_api_permissions": {
+    "description": "调用 QQ 官方 API v2：GET /guilds/{guild_id}/api_permission。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_guild_member": {
+    "description": "调用 QQ 官方 API v2：GET /guilds/{guild_id}/members/{user_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 user_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_guild_members": {
+    "description": "调用 QQ 官方 API v2：GET /guilds/{guild_id}/members。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "after",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 after。"
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "typeLabel": "number",
+        "required": false,
+        "description": "查询参数 limit。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_guild_message_setting": {
+    "description": "调用 QQ 官方 API v2：GET /guilds/{guild_id}/message/setting。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_guild_role_members": {
+    "description": "调用 QQ 官方 API v2：GET /guilds/{guild_id}/roles/{role_id}/members。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "role_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 role_id。"
+      },
+      {
+        "name": "start_index",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 start_index。"
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "typeLabel": "number",
+        "required": false,
+        "description": "查询参数 limit。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_guild_roles": {
+    "description": "调用 QQ 官方 API v2：GET /guilds/{guild_id}/roles。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_guilds": {
+    "description": "查询机器人已加入的频道服务器列表（GET /users/@me/guilds）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "before",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 before。"
+      },
+      {
+        "name": "after",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 after。"
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "typeLabel": "number",
+        "required": false,
+        "description": "查询参数 limit。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_join_approval_strategies": {
+    "description": "查询入群自动审批策略列表。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 cursor。"
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "typeLabel": "number",
+        "required": false,
+        "description": "查询参数 limit。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_media_images": {
+    "description": "查询有效素材图片列表（GET /v2/media-images）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 cursor。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_menu": {
+    "description": "查询机器人全局自定义菜单（GET /v2/menu）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_message_reaction_users": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}/messages/{message_id}/reactions/{emoji_type}/{emoji_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "message_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 message_id。"
+      },
+      {
+        "name": "emoji_type",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 emoji_type。"
+      },
+      {
+        "name": "emoji_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 emoji_id。"
+      },
+      {
+        "name": "cookie",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 cookie。"
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "typeLabel": "number",
+        "required": false,
+        "description": "查询参数 limit。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_panel": {
+    "description": "查询指定指令面板详情（GET /v2/panels/{panel_id}）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "panel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 panel_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_panels": {
+    "description": "查询指令面板列表（GET /v2/panels）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 scope。"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "查询参数 cursor。"
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "typeLabel": "number",
+        "required": false,
+        "description": "查询参数 limit。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_pins": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}/pins。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_schedule": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}/schedules/{schedule_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "schedule_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 schedule_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_schedules": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}/schedules。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "since",
+        "type": "number",
+        "typeLabel": "number",
+        "required": false,
+        "description": "查询参数 since。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_thread": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}/threads/{thread_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "thread_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 thread_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_threads": {
+    "description": "调用 QQ 官方 API v2：GET /channels/{channel_id}/threads。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_get_user_info": {
+    "description": "获取单聊用户 union_openid、昵称、头像及主动消息授权状态（GET /v2/users/{user_openid}/info）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "user_openid",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 user_openid。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_join_mic": {
+    "description": "调用 QQ 官方 API v2：PUT /channels/{channel_id}/mic。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_leave_mic": {
+    "description": "调用 QQ 官方 API v2：DELETE /channels/{channel_id}/mic。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_mute_guild": {
+    "description": "调用 QQ 官方 API v2：PATCH /guilds/{guild_id}/mute。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_mute_guild_member": {
+    "description": "调用 QQ 官方 API v2：PATCH /guilds/{guild_id}/members/{user_id}/mute。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 user_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_prepare_media_image": {
+    "description": "申请素材图片预签名上传地址（POST /v2/media-images/prepare）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_prepare_media_upload": {
+    "description": "申请群聊或单聊富媒体分片上传任务（POST /v2/{audience}/{target}/upload_prepare）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "媒体场景：group 或 c2c。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_remove_group_members": {
+    "description": "批量移除指定群成员（POST /v2/groups/{group_openid}/batch_remove_members）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_set_channel_permissions": {
+    "description": "调用 QQ 官方 API v2：PUT /channels/{channel_id}/members/{user_id}/permissions。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "user_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 user_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_set_channel_role_permissions": {
+    "description": "调用 QQ 官方 API v2：PUT /channels/{channel_id}/roles/{role_id}/permissions。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "role_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 role_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_set_group_mute": {
+    "description": "设置群全员或指定成员禁言（POST /v2/groups/{group_openid}/restrict_chat_setting）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_set_menu": {
+    "description": "修改机器人全局自定义菜单（PUT /v2/menu）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_set_panel_target": {
+    "description": "修改指令面板关联对象（PUT /v2/panels/{panel_id}/target）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "panel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 panel_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_update_channel": {
+    "description": "调用 QQ 官方 API v2：PATCH /channels/{channel_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_update_channel_message": {
+    "description": "调用 QQ 官方 API v2：PATCH /channels/{channel_id}/messages/{message_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "message_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 message_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_update_group_member_blacklist": {
+    "description": "添加或移出群黑名单成员（POST /v2/groups/{group_openid}/member_blacklist）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "scope",
+        "type": "string",
+        "typeLabel": "string",
+        "required": false,
+        "description": "群聊场景，固定 group。"
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 target。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_update_guild_role": {
+    "description": "调用 QQ 官方 API v2：PATCH /guilds/{guild_id}/roles/{role_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "guild_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 guild_id。"
+      },
+      {
+        "name": "role_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 role_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_update_join_approval_strategy": {
+    "description": "修改指定入群自动审批策略。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "strategy_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 strategy_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_update_join_approval_whitelist": {
+    "description": "维护入群自动审批策略白名单用户。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "strategy_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 strategy_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_update_panel": {
+    "description": "修改指定指令面板（PUT /v2/panels/{panel_id}）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "panel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 panel_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "ob_update_schedule": {
+    "description": "调用 QQ 官方 API v2：PATCH /channels/{channel_id}/schedules/{schedule_id}。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "number",
+        "required": true,
+        "description": "官方机器人 AppID（数字）。"
+      },
+      {
+        "name": "channel_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 channel_id。"
+      },
+      {
+        "name": "schedule_id",
+        "type": "string",
+        "typeLabel": "string",
+        "required": true,
+        "description": "路径参数 schedule_id。"
+      },
+      {
+        "name": "payload",
+        "type": "object",
+        "typeLabel": "object",
+        "required": false,
+        "description": "官方接口 JSON 请求体对象。"
+      }
+    ],
+    "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
   }
 })

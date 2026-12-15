@@ -1,8 +1,8 @@
-# 萌卡 NT Node.js SDK
+# Mengka Node.js SDK
 
-用于当前萌卡 NT 插件接口的 JavaScript / TypeScript 客户端，支持正向 WebSocket、反向 WebSocket、HTTP 和框架托管 IPC。Node.js 22 或更高版本。
+用于当前 Mengka 插件接口的 JavaScript / TypeScript 客户端，支持正向 WebSocket、反向 WebSocket、HTTP 和框架托管 IPC。Node.js 22 或更高版本。
 
-下载 [最新 SDK ZIP](https://github.com/Carlor-Official/Mengka-NT/raw/refs/heads/main/sdk/releases/mengka-nt-node-sdk.zip)，或查看 [SDK 源码](https://github.com/Carlor-Official/Mengka-NT/tree/main/sdk/nodejs)。接入说明见 [官网文档](https://mengka.net/nt/development/nodejs-sdk.html)，下载校验见 [SHA256](https://github.com/Carlor-Official/Mengka-NT/raw/refs/heads/main/sdk/releases/mengka-nt-node-sdk.zip.sha256)。
+下载 [最新 SDK ZIP](https://github.com/Carlor-Official/Mengka/raw/refs/heads/main/sdk/releases/mengka-nt-node-sdk.zip)，或查看 [SDK 源码](https://github.com/Carlor-Official/Mengka/tree/main/sdk/nodejs)。接入说明见 [官网文档](https://mengka.net/nt/development/nodejs-sdk.html)，下载校验见 [SHA256](https://github.com/Carlor-Official/Mengka/raw/refs/heads/main/sdk/releases/mengka-nt-node-sdk.zip.sha256)。
 
 ## 安装
 
@@ -142,6 +142,15 @@ try {
 ```
 
 默认等待 30 秒。`timeoutMs` 和 `AbortSignal` 只停止等待，不能撤销已发送的操作。超时、断线、网络失败均不会自动重发。正向连接由调用方显式再次 `connect()`；反向连接由框架重连。长等级任务可显式设置 `{ timeoutMs: 15 * 60 * 1000 }`，不要在超时后直接重复执行。
+
+## 官方机器人协议（统一协议 v3.1）
+
+自框架集成 QQ 官方机器人 API v2 后，Node.js SDK（`v3.1.0`）与同仓库 `sdk/python`（`mengka_sdk`）共用同一套统一协议与 371 项动作契约（含 95 项 `ob_*` 官方机器人动作，覆盖至 QQ 官方机器人 API v2 `v1.55.0`）：
+
+- 协议 ID：`protocol_id: 9`（官方机器人 WebSocket）、`protocol_id: 10`（官方机器人 Webhook），`self_id` 为官方机器人 AppID。
+- 新增事件权限：`official_interaction`（按钮/互动回调 `INTERACTION_CREATE`）与 `official_guild`（频道/子频道/成员/表态/论坛事件）；群聊与单聊消息继续复用 `group_message` / `friend_message`。
+- 跨平台统一回复助手：`await api.reply(event, '收到！')` 会自动识别 `event.protocol_id`——官方机器人自动附带 `msg_id` 与递增 `msg_seq` 并路由至 `ob_send_group_message` / `ob_send_c2c_message` / `ob_send_channel_message` / `ob_send_dms_message`，Android / Linux 账号自动路由至 `send_group_message` / `send_friend_message`。
+- 错误透传：调用 `ob_*` 动作遇到腾讯官方 API 拒绝时，`SDKError.officialResponse` 完整保留腾讯原始错误码、`trace_id` 及返回体。
 
 ## 示例
 
