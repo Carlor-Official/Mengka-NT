@@ -75,3 +75,11 @@ http.get_qq_classic_farm_code({ self_id: 10001, protocol_id: 2 }).then(checkFarm
 ipc.call('get_qq_classic_farm_code', { self_id: 10001, protocol_id: 0 }).then(checkFarmCode)
 // @ts-expect-error explicit protocol selection is still required
 void api.get_qq_classic_farm_code({ self_id: 10001 })
+
+// BEGIN V360 TYPE TESTS
+void api.draw_group_lucky_word({ self_id: 10001, protocol_id: 0, group_id: 98765 })
+void api.draw_friend_lucky_word({ self_id: 10001, protocol_id: 0, user_id: 23456 })
+void api.set_qzone_custom_praise({ self_id: 10001, protocol_id: 0, item_id: -1 })
+void api.set_friend_not_disturb({ self_id: 10001, protocol_id: 0, user_id: 23456, enable: true })
+void api.set_group_msg_mask({ self_id: 10001, protocol_id: 0, group_id: 98765, mask: 4 })
+// END V360 TYPE TESTS

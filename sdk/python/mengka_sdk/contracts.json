@@ -13533,5 +13533,154 @@
       }
     ],
     "applicableProtocols": "官方机器人（WebSocket protocol_id=9 / Webhook protocol_id=10）"
+  },
+  "draw_group_lucky_word": {
+    "description": "在指定群聊中抽取一次群聊幸运字符。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "当前框架内的账号 QQ 号"
+      },
+      {
+        "name": "protocol_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID"
+      },
+      {
+        "name": "group_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "目标群号"
+      }
+    ],
+    "applicableProtocols": "Android（手机 / 平板）/ Linux QQ；需要当前账号具备有效的 SKey 与 qun.qq.com PsKey。"
+  },
+  "draw_friend_lucky_word": {
+    "description": "向指定好友关系发起一次幸运字符抽取。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "当前框架内的账号 QQ 号"
+      },
+      {
+        "name": "protocol_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID"
+      },
+      {
+        "name": "user_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "目标好友 QQ 号（不能为当前登录账号自身）"
+      }
+    ],
+    "applicableProtocols": "Android（手机 / 平板）/ Linux QQ；需要当前账号具备有效的 SKey 与 ti.qq.com PsKey。"
+  },
+  "set_qzone_custom_praise": {
+    "description": "指定当前账号佩戴的 QQ 空间个性化赞装扮用于空间点赞，传 -1 恢复默认赞。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "当前框架内的账号 QQ 号"
+      },
+      {
+        "name": "protocol_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID"
+      },
+      {
+        "name": "item_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "空间个性赞装扮 ID（正整数）；传 -1 恢复默认普通赞"
+      }
+    ],
+    "applicableProtocols": "Android（手机 / 平板）/ Linux QQ；需要当前账号具备有效的 SKey 与 qzone.qq.com PsKey。"
+  },
+  "set_friend_not_disturb": {
+    "description": "为指定好友开启或关闭消息免打扰。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "当前框架内的账号 QQ 号"
+      },
+      {
+        "name": "protocol_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID"
+      },
+      {
+        "name": "user_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "目标好友 QQ 号（不能为当前登录账号自身）"
+      },
+      {
+        "name": "enable",
+        "type": "boolean",
+        "typeLabel": "`boolean`",
+        "required": true,
+        "description": "true 开启好友消息免打扰，false 关闭免打扰"
+      }
+    ],
+    "applicableProtocols": "Android（手机 / 平板）/ Linux QQ。"
+  },
+  "set_group_msg_mask": {
+    "description": "设置账号在指定群聊中的消息接收与提醒方式（0 未指定、1 正常通知、2 群助手、3 屏蔽、4 接收但不通知）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "当前框架内的账号 QQ 号"
+      },
+      {
+        "name": "protocol_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID"
+      },
+      {
+        "name": "group_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "目标群号"
+      },
+      {
+        "name": "mask",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "消息接收方式：0 未指定、1 正常通知、2 群助手、3 屏蔽、4 接收但不通知"
+      }
+    ],
+    "applicableProtocols": "Android（手机 / 平板）/ Linux QQ。"
   }
 }

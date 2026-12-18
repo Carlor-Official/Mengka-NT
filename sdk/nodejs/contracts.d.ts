@@ -2872,6 +2872,52 @@ export interface ActionParams {
     /** 最近读取的修订号，至少为 1。 */
     "revision": number;
   };
+  // BEGIN V360 ACTIONS
+  draw_group_lucky_word: {
+    /** 当前框架内的账号 QQ 号 */
+    "self_id": number;
+    /** 账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID */
+    "protocol_id": number;
+    /** 目标群号 */
+    "group_id": number;
+  };
+  draw_friend_lucky_word: {
+    /** 当前框架内的账号 QQ 号 */
+    "self_id": number;
+    /** 账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID */
+    "protocol_id": number;
+    /** 目标好友 QQ 号（不能为当前登录账号自身） */
+    "user_id": number;
+  };
+  set_qzone_custom_praise: {
+    /** 当前框架内的账号 QQ 号 */
+    "self_id": number;
+    /** 账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID */
+    "protocol_id": number;
+    /** 空间个性赞装扮 ID（正整数）；传 -1 恢复默认普通赞 */
+    "item_id": number;
+  };
+  set_friend_not_disturb: {
+    /** 当前框架内的账号 QQ 号 */
+    "self_id": number;
+    /** 账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID */
+    "protocol_id": number;
+    /** 目标好友 QQ 号（不能为当前登录账号自身） */
+    "user_id": number;
+    /** true 开启好友消息免打扰，false 关闭免打扰 */
+    "enable": boolean;
+  };
+  set_group_msg_mask: {
+    /** 当前框架内的账号 QQ 号 */
+    "self_id": number;
+    /** 账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID */
+    "protocol_id": number;
+    /** 目标群号 */
+    "group_id": number;
+    /** 消息接收方式：0 未指定、1 正常通知、2 群助手、3 屏蔽、4 接收但不通知 */
+    "mask": number;
+  };
+  // END V360 ACTIONS
   // BEGIN OFFICIAL BOT ACTIONS
   ob_send_message: {
     /** 官方机器人 AppID（数字）。 */
