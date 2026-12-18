@@ -969,6 +969,8 @@ export interface ActionParams {
     "protocol_id": number;
     /** get_qzone_friend_feeds 返回的完整动态对象 */
     "feed"?: Record<string, unknown>;
+    /** 可选：本次点赞使用的空间个性赞装扮 ID（正整数）；不传时自动携带账号当前已佩戴的个性赞，传 -1 强制使用默认普通赞 */
+    "item_id"?: number;
   };
   like_user_profile: {
     /** 当前框架内的账号 QQ 号 */
@@ -2918,6 +2920,24 @@ export interface ActionParams {
     "mask": number;
   };
   // END V360 ACTIONS
+  // BEGIN V361 ACTIONS
+  get_account_auto_login: {
+    /** 当前框架内的账号 QQ 号（或 QQbot AppID） */
+    "self_id": number;
+    /** 账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID */
+    "protocol_id": number;
+  };
+  set_account_auto_login: {
+    /** 当前框架内的账号 QQ 号（或 QQbot AppID） */
+    "self_id": number;
+    /** 账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID */
+    "protocol_id": number;
+    /** true 单独开启该账号自动登录（等价于 mode: "on"），false 单独关闭该账号自动登录（等价于 mode: "off"）；与 mode 二选一传入 */
+    "enable"?: boolean;
+    /** 自动登录策略："on"（开启）、"off"（关闭）、"inherit"（跟随框架全局自动登录设置）；未传 enable 时必填 */
+    "mode"?: string;
+  };
+  // END V361 ACTIONS
   // BEGIN OFFICIAL BOT ACTIONS
   ob_send_message: {
     /** 官方机器人 AppID（数字）。 */

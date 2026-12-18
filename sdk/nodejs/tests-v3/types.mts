@@ -83,3 +83,9 @@ void api.set_qzone_custom_praise({ self_id: 10001, protocol_id: 0, item_id: -1 }
 void api.set_friend_not_disturb({ self_id: 10001, protocol_id: 0, user_id: 23456, enable: true })
 void api.set_group_msg_mask({ self_id: 10001, protocol_id: 0, group_id: 98765, mask: 4 })
 // END V360 TYPE TESTS
+
+// BEGIN V361 TYPE TESTS
+void api.get_account_auto_login({ self_id: 10001, protocol_id: 0 })
+void api.set_account_auto_login({ self_id: 10001, protocol_id: 0, enable: true })
+void api.set_account_auto_login({ self_id: 10001, protocol_id: 0, mode: 'inherit' })
+// END V361 TYPE TESTS

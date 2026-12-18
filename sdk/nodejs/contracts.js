@@ -3848,9 +3848,16 @@ export const API_CONTRACTS = freeze({
         "typeLabel": "`object`",
         "required": false,
         "description": "原转发动态，结构与 feed 相同"
+      },
+      {
+        "name": "item_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": false,
+        "description": "可选：本次点赞使用的空间个性赞装扮 ID（正整数）；不传时自动携带账号当前已佩戴的个性赞，传 -1 强制使用默认普通赞"
       }
     ],
-    "applicableProtocols": "Android（手机 / 平板）；依赖当前账号的 Android 设备材料，Linux QQ 支持情况待核验。"
+    "applicableProtocols": "Android（手机 / 平板）/ Linux QQ。"
   },
   "like_user_profile": {
     "description": "点赞指定用户的 QQ 名片。",
@@ -9982,7 +9989,7 @@ export const API_CONTRACTS = freeze({
         "description": "原转发动态，结构与 feed 相同"
       }
     ],
-    "applicableProtocols": "Android（手机 / 平板）；依赖当前账号的 Android 设备材料，Linux QQ 支持情况待核验。"
+    "applicableProtocols": "Android（手机 / 平板）/ Linux QQ。"
   },
   "update_account": {
     "description": "更新离线账号的密码与协议配置（同协议保持当前设备，切换协议自动生成新设备指纹）。",
@@ -13684,5 +13691,59 @@ export const API_CONTRACTS = freeze({
       }
     ],
     "applicableProtocols": "Android（手机 / 平板）/ Linux QQ。"
+  },
+  "get_account_auto_login": {
+    "description": "查询指定 QQ 账号（或 QQbot）当前的自动登录策略及实际生效状态。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "当前框架内的账号 QQ 号（或 QQbot AppID）"
+      },
+      {
+        "name": "protocol_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID"
+      }
+    ],
+    "applicableProtocols": "Android / Linux QQ / QQbot；账号在线或离线均可调用，仅作用于当前框架内的账号实例。"
+  },
+  "set_account_auto_login": {
+    "description": "单独设置指定 QQ 账号（或 QQbot）是否开启启动自动恢复登录，支持传布尔值 enable 或三态策略 mode（on / off / inherit）。",
+    "params": [
+      {
+        "name": "self_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "当前框架内的账号 QQ 号（或 QQbot AppID）"
+      },
+      {
+        "name": "protocol_id",
+        "type": "number",
+        "typeLabel": "`integer`",
+        "required": true,
+        "description": "账号协议配置 ID；从 get_protocol_list 获取，必须显式传入，0 也是有效 ID"
+      },
+      {
+        "name": "enable",
+        "type": "boolean",
+        "typeLabel": "`boolean`",
+        "required": false,
+        "description": "true 单独开启该账号自动登录（等价于 mode: \"on\"），false 单独关闭该账号自动登录（等价于 mode: \"off\"）；与 mode 二选一传入"
+      },
+      {
+        "name": "mode",
+        "type": "string",
+        "typeLabel": "`string`",
+        "required": false,
+        "description": "自动登录策略：\"on\"（开启）、\"off\"（关闭）、\"inherit\"（跟随框架全局自动登录设置）；未传 enable 时必填"
+      }
+    ],
+    "applicableProtocols": "Android / Linux QQ / QQbot；账号在线或离线均可调用，仅作用于当前框架内的账号实例。"
   }
 })

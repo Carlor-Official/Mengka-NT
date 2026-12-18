@@ -45,10 +45,10 @@ Mengka 是一套跨平台 QQ 机器人框架，整合 QQ 官方机器人 API v2�
 | 消息与社交能力 | 群聊与私聊消息、富媒体、合并转发、引用撤回、幸运字符抽取、空间个性赞与消息接收方式管理 |
 | 好友与群管理 | 查询联系人、好友免打扰、处理申请与邀请，管理群成员、公告、文件和相册 |
 | 等级任务 | 查看任务与加速进度，手动执行或设置自动计划 |
-| 插件市场与扩展 | 内置插件市场（一键校验安装 IPC 托管插件、独立服务接入指引、Discord 社区作品联动及开发者自助投稿），支持 HTTP、正反向 WebSocket 与托管 IPC（统一协议 v3.1） |
+| 插件市场与扩展 | 内置插件市场（打通 GitHub / Gitee / Discord 三大来源，一键校验安装 IPC 托管插件、独立服务接入指引、`/releases` 最新版定时刷新与开发者自助投稿），支持 HTTP、正反向 WebSocket 与托管 IPC（统一协议 v3.1） |
 | 桌面端与 WebUI | Windows 原生无边框桌面客户端（`Mengka-Desktop.exe` 系统托盘常驻）、浏览器管理后台、移动端适配与在线 API 调试 |
 
-具体接口的协议支持范围与调用条件见 [API 文档（373 项公开动作）](https://mengka.net/api/)。
+具体接口的协议支持范围与调用条件见 [API 文档（375 项公开动作）](https://mengka.net/api/)。
 
 ## 平台支持
 
@@ -113,7 +113,7 @@ chmod +x ./mengka
 
 在框架管理台进入 **插件服务 → 插件市场**（或访问[官网插件市场](https://mengka.net/plugins.html)），即可浏览并一键安装托管 IPC 插件、查看独立服务接入步骤或直达 Discord 社区插件原帖。
 
-插件开发者可直接在后台点击 **插件服务 → 插件市场 → 发布 / 我的插件** 粘贴 GitHub Release 链接完成三态接入能力自动检测（一键安装 / 接入指南 / 仅展示引导）与自助上架、版本更新管理，或在官方 Discord `#插件分享` 频道发帖自动同步收录。
+插件开发者可直接在后台点击 **插件服务 → 插件市场 → 发布 / 我的插件** 粘贴 GitHub / Gitee 仓库或 `/releases` 链接完成三态接入能力自动检测（一键安装 / 接入指南 / 仅展示引导）、自动追踪最新版本与自助上架管理，或在官方 Discord `#插件分享` 频道发帖自动同步收录。
 
 开发与上架文档：[插件开发入门](https://mengka.net/development/getting-started.html) · [发布插件到市场](https://mengka.net/development/publish-to-market.html) · [通信协议 v3.1](https://mengka.net/reference/protocol.html) · [托管 IPC 插件导入](https://mengka.net/reference/managed-plugins.html)
 
